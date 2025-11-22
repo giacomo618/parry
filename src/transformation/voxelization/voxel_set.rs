@@ -86,7 +86,7 @@ pub struct Voxel {
     pub is_on_surface: bool,
     /// Range of indices (to be looked up into the `VoxelSet` primitive map)
     /// of the primitives intersected by this voxel.
-    pub(crate) intersections_range: (usize, usize),
+    pub intersections_range: (usize, usize),
 }
 
 impl Default for Voxel {
@@ -197,7 +197,8 @@ pub struct VoxelSet {
     pub(crate) min_bb_voxels: Point<u32>,
     pub(crate) max_bb_voxels: Point<u32>,
     pub(crate) voxels: Vec<Voxel>,
-    pub(crate) intersections: Arc<Vec<u32>>,
+    /// Primitives intersecting voxels
+    pub intersections: Arc<Vec<u32>>,
     pub(crate) primitive_classes: Arc<Vec<u32>>,
 }
 
